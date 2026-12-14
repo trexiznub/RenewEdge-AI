@@ -1,0 +1,17 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+# node
+node_modules/
+frontend/dist/
+# client uploads and runtime settings (never commit customer data)
+data/uploads/*
+!data/uploads/.gitkeep
+.env
+.DS_Store
+
+# editor / env
+.env.*
+!.env.example
+*.code-workspace

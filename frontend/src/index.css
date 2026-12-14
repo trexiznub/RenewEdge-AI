@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: 7 19 33; --panel: 11 27 46; --panel2: 15 32 54;
+  --ink: 243 249 252; --muted: 143 166 188; --faint: 93 118 144; --line: 255 255 255;
+  color-scheme: dark;
+}
+html.light {
+  --navy: 238 243 247; --panel: 255 255 255; --panel2: 245 248 250;
+  --ink: 10 24 38; --muted: 62 84 104; --faint: 93 118 144; --line: 10 24 38;
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-navy text-ink font-sans antialiased; transition: background-color .3s, color .3s; }
+h1, h2, h3, h4 { @apply font-display; letter-spacing: -0.02em; }
+::selection { background: #00AEEF; color: #fff; }
+:focus-visible { outline: 2px solid #00AEEF; outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+  .glass { @apply bg-ink/[0.035] border border-line/10 backdrop-blur-xl rounded-2xl; }
+  .glass-hover { @apply transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:bg-ink/[0.06] hover:shadow-card; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition duration-200 active:scale-[.97] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply text-[#031018] bg-gradient-to-br from-brand to-emerald animate-glow hover:-translate-y-0.5; }
+  .btn-ghost { @apply border border-line/10 bg-ink/[0.04] text-ink hover:bg-ink/[0.08]; }
+  .input { @apply w-full rounded-xl border border-line/10 bg-ink/[0.04] px-4 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition focus:border-brand; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand/10 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[.12em] text-brand; }
+  .label { @apply text-xs text-muted; }
+  .num { @apply font-mono tabular-nums; }
+}
+
+.grid-bg {
+  background-image: linear-gradient(rgb(var(--line) / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line) / .045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 65% 35%, #000 0%, transparent 75%);
+}
+
+@keyframes glow { 0%, 100% { box-shadow: 0 0 18px -4px rgba(0,174,239,.55); } 50% { box-shadow: 0 0 30px 2px rgba(0,200,83,.45); } }
+@keyframes spin-turbine { to { transform: rotate(360deg); } }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@keyframes pulse-ring { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(2); opacity: 0; } }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@keyframes blink { 0%, 80%, 100% { opacity: .2; } 40% { opacity: 1; } }
+.turbine-rotor { transform-box: fill-box; transform-origin: center; animation: spin-turbine linear infinite; }
+.flow-line { stroke-dasharray: 6 6; animation: flow 1s linear infinite; }
+.skeleton { position: relative; overflow: hidden; @apply rounded-xl bg-ink/[0.06]; }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(var(--ink) / .08), transparent); animation: shimmer 1.4s infinite; }
+.typing-dot { animation: blink 1.2s infinite; }
+
+/* leaflet */
+.leaflet-container { background: rgb(var(--navy)); font-family: Inter, sans-serif; border-radius: 12px; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: rgb(var(--panel2)); color: rgb(var(--ink)); border: 1px solid rgb(var(--line) / .1); box-shadow: 0 20px 60px -25px rgba(0,0,0,.6); }
+.leaflet-popup-content { margin: 14px; font-size: 12.5px; }
+.leaflet-control-attribution { background: rgb(var(--navy) / .7) !important; color: rgb(var(--faint)) !important; font-size: 9px; }
+.leaflet-control-attribution a { color: rgb(var(--muted)) !important; }
+.leaflet-bar a { background: rgb(var(--panel2)); color: rgb(var(--ink)); border-color: rgb(var(--line) / .1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print { aside, header, .no-print { display: none !important; } }

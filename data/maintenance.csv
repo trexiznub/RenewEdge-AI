@@ -1,0 +1,95 @@
+job_id,turbine_id,type,status,priority,scheduled_date,completed_date,cost_inr,technician,description
+WO-1001,KA-T01,Preventive,Completed,Low,2026-09-06,2026-09-06,91000,S. Iyer,Scheduled preventive service
+WO-1002,KA-T01,Preventive,Completed,Low,2026-08-27,2026-08-29,102000,S. Iyer,Scheduled preventive service
+WO-1003,KA-T02,Preventive,Completed,Low,2026-07-23,2026-07-25,126000,A. Rao,Scheduled preventive service
+WO-1004,KA-T02,Preventive,Completed,Low,2026-06-20,2026-06-21,83000,S. Iyer,Scheduled preventive service
+WO-1005,KA-T03,Preventive,Completed,Low,2026-08-22,2026-08-25,60000,S. Iyer,Scheduled preventive service
+WO-1006,KA-T03,Preventive,Completed,Low,2026-04-24,2026-04-26,118000,S. Iyer,Scheduled preventive service
+WO-1007,KA-T03,Corrective,Completed,Medium,2026-07-13,2026-07-14,491000,S. Iyer,Yaw drive fault: replace yaw motor brake
+WO-1008,KA-T04,Preventive,Completed,Low,2026-07-25,2026-07-26,60000,K. Nair,Scheduled preventive service
+WO-1009,KA-T04,Corrective,Completed,Medium,2026-09-04,2026-09-06,395000,K. Nair,Converter fault: replace IGBT module
+WO-1010,KA-T05,Preventive,Completed,Low,2025-11-23,2025-11-24,99000,A. Rao,Scheduled preventive service
+WO-1011,KA-T06,Preventive,Completed,Low,2026-04-30,2026-04-30,90000,A. Rao,Scheduled preventive service
+WO-1012,TN-T01,Preventive,Completed,Low,2026-07-31,2026-07-31,81000,A. Rao,Scheduled preventive service
+WO-1013,TN-T01,Preventive,Completed,Low,2026-05-31,2026-06-01,85000,A. Rao,Scheduled preventive service
+WO-1014,TN-T01,Corrective,Completed,Medium,2026-08-10,2026-08-14,858000,K. Nair,Blade pitch system error: recalibrate pitch encoder
+WO-1015,TN-T02,Preventive,Completed,Low,2026-07-27,2026-07-29,73000,K. Nair,Scheduled preventive service
+WO-1016,TN-T02,Preventive,Completed,Low,2026-05-11,2026-05-11,57000,A. Rao,Scheduled preventive service
+WO-1017,TN-T03,Preventive,Completed,Low,2026-06-20,2026-06-23,106000,S. Iyer,Scheduled preventive service
+WO-1018,TN-T03,Corrective,Completed,High,2026-06-20,2026-06-21,640000,A. Rao,Generator vibration above threshold: balance and inspect
+WO-1019,TN-T04,Preventive,Completed,Low,2026-08-09,2026-08-12,120000,S. Iyer,Scheduled preventive service
+WO-1020,TN-T04,Preventive,Completed,Low,2026-07-02,2026-07-03,71000,K. Nair,Scheduled preventive service
+WO-1021,TN-T04,Corrective,Completed,High,2026-07-22,2026-07-26,418000,S. Iyer,Blade pitch system error: recalibrate pitch encoder
+WO-1022,TN-T05,Preventive,Completed,Low,2026-09-10,2026-09-10,51000,A. Rao,Scheduled preventive service
+WO-1023,TN-T06,Preventive,Completed,Low,2026-05-20,2026-05-21,118000,S. Iyer,Scheduled preventive service
+WO-1024,TN-T06,Preventive,Completed,Low,2026-05-06,2026-05-07,88000,S. Iyer,Scheduled preventive service
+WO-1025,TN-T06,Corrective,Completed,High,2026-09-04,2026-09-07,444000,A. Rao,Yaw drive fault: replace yaw motor brake
+WO-1026,GJ-T01,Preventive,Completed,Low,2026-06-12,2026-06-14,110000,P. Verma,Scheduled preventive service
+WO-1027,GJ-T01,Preventive,Completed,Low,2026-05-25,2026-05-27,101000,M. Khan,Scheduled preventive service
+WO-1028,GJ-T02,Preventive,Completed,Low,2026-05-17,2026-05-19,126000,P. Verma,Scheduled preventive service
+WO-1029,GJ-T02,Preventive,Completed,Low,2026-05-09,2026-05-10,111000,M. Khan,Scheduled preventive service
+WO-1030,GJ-T03,Preventive,Completed,Low,2026-08-05,2026-08-06,54000,P. Verma,Scheduled preventive service
+WO-1031,GJ-T04,Preventive,Completed,Low,2026-05-05,2026-05-05,62000,P. Verma,Scheduled preventive service
+WO-1032,GJ-T04,Preventive,Completed,Low,2026-05-07,2026-05-08,126000,P. Verma,Scheduled preventive service
+WO-1033,GJ-T05,Preventive,Completed,Low,2026-09-16,2026-09-18,119000,P. Verma,Scheduled preventive service
+WO-1034,GJ-T05,Preventive,Completed,Low,2026-07-14,2026-07-16,57000,P. Verma,Scheduled preventive service
+WO-1035,RJ-T01,Preventive,Completed,Low,2026-06-03,2026-06-06,65000,M. Khan,Scheduled preventive service
+WO-1036,RJ-T02,Preventive,Completed,Low,2026-08-29,2026-08-30,72000,R. Singh,Scheduled preventive service
+WO-1037,RJ-T02,Corrective,Completed,High,2026-05-20,2026-05-24,699000,R. Singh,Gearbox oil temperature alarm: inspect cooling circuit and bearings
+WO-1038,RJ-T03,Preventive,Completed,Low,2026-05-17,2026-05-17,80000,M. Khan,Scheduled preventive service
+WO-1039,RJ-T04,Preventive,Completed,Low,2026-04-26,2026-04-27,58000,M. Khan,Scheduled preventive service
+WO-1040,RJ-T05,Preventive,Completed,Low,2026-06-17,2026-06-19,63000,M. Khan,Scheduled preventive service
+WO-1041,RJ-T06,Preventive,Completed,Low,2026-07-25,2026-07-27,56000,M. Khan,Scheduled preventive service
+WO-1042,MH-T01,Preventive,Completed,Low,2026-05-24,2026-05-24,130000,P. Verma,Scheduled preventive service
+WO-1043,MH-T01,Corrective,Completed,Medium,2026-06-16,2026-06-17,274000,M. Khan,Anemometer drift: replace and recalibrate sensor
+WO-1044,MH-T02,Preventive,Completed,Low,2025-12-01,2025-12-01,46000,M. Khan,Scheduled preventive service
+WO-1045,MH-T03,Preventive,Completed,Low,2026-04-26,2026-04-29,84000,M. Khan,Scheduled preventive service
+WO-1046,MH-T04,Preventive,Completed,Low,2026-06-22,2026-06-22,76000,P. Verma,Scheduled preventive service
+WO-1047,MH-T04,Preventive,Completed,Low,2026-09-09,2026-09-09,112000,P. Verma,Scheduled preventive service
+WO-1048,AP-T01,Preventive,Completed,Low,2026-05-14,2026-05-14,50000,K. Nair,Scheduled preventive service
+WO-1049,AP-T02,Preventive,Completed,Low,2026-07-05,2026-07-06,104000,A. Rao,Scheduled preventive service
+WO-1050,AP-T03,Preventive,Completed,Low,2026-05-07,2026-05-10,71000,K. Nair,Scheduled preventive service
+WO-1051,AP-T03,Preventive,Completed,Low,2026-06-09,2026-06-10,101000,A. Rao,Scheduled preventive service
+WO-1052,AP-T03,Corrective,Completed,High,2026-06-28,2026-06-30,364000,A. Rao,Blade pitch system error: recalibrate pitch encoder
+WO-1053,AP-T04,Preventive,Completed,Low,2026-09-18,2026-09-20,114000,K. Nair,Scheduled preventive service
+WO-1054,AP-T05,Preventive,Completed,Low,2026-08-27,2026-08-29,126000,K. Nair,Scheduled preventive service
+WO-1055,AP-T05,Preventive,Completed,Low,2026-05-27,2026-05-28,56000,K. Nair,Scheduled preventive service
+WO-1056,MP-T01,Preventive,Completed,Low,2026-07-20,2026-07-23,117000,P. Verma,Scheduled preventive service
+WO-1057,MP-T01,Preventive,Completed,Low,2026-06-20,2026-06-22,59000,P. Verma,Scheduled preventive service
+WO-1058,MP-T02,Preventive,Completed,Low,2026-06-11,2026-06-11,129000,P. Verma,Scheduled preventive service
+WO-1059,MP-T03,Preventive,Completed,Low,2026-05-22,2026-05-25,68000,R. Singh,Scheduled preventive service
+WO-1060,MP-T03,Corrective,Completed,High,2026-08-16,2026-08-20,569000,R. Singh,Gearbox oil temperature alarm: inspect cooling circuit and bearings
+WO-1061,MP-T04,Preventive,Completed,Low,2026-07-06,2026-07-07,111000,P. Verma,Scheduled preventive service
+WO-1062,TS-T01,Preventive,Completed,Low,2026-07-16,2026-07-16,97000,A. Rao,Scheduled preventive service
+WO-1063,TS-T01,Preventive,Completed,Low,2026-09-11,2026-09-11,124000,S. Iyer,Scheduled preventive service
+WO-1064,TS-T02,Preventive,Completed,Low,2026-07-29,2026-07-31,113000,S. Iyer,Scheduled preventive service
+WO-1065,TS-T02,Preventive,Completed,Low,2026-06-07,2026-06-09,50000,S. Iyer,Scheduled preventive service
+WO-1066,TS-T03,Preventive,Completed,Low,2026-01-18,2026-01-19,130000,A. Rao,Scheduled preventive service
+WO-1067,TS-T04,Preventive,Completed,Low,2026-09-17,2026-09-19,63000,S. Iyer,Scheduled preventive service
+WO-1068,RJ-T03,Corrective,In Progress,High,2026-10-06,,,R. Singh,Gearbox oil temperature alarm: inspect cooling circuit and bearings
+WO-1069,RJ-T05,Corrective,Open,High,2026-10-05,,,R. Singh,Gearbox oil temperature alarm: inspect cooling circuit and bearings
+WO-1070,RJ-T01,Corrective,Open,Medium,2026-10-06,,,M. Khan,Gearbox oil temperature alarm: inspect cooling circuit and bearings
+WO-1071,MP-T02,Corrective,Open,Medium,2026-10-05,,,R. Singh,Gearbox oil temperature alarm: inspect cooling circuit and bearings
+WO-1072,TN-T04,Corrective,Open,Medium,2026-10-06,,,S. Iyer,Gearbox oil temperature alarm: inspect cooling circuit and bearings
+WO-1073,GJ-T02,Corrective,Open,Medium,2026-10-05,,,M. Khan,Gearbox oil temperature alarm: inspect cooling circuit and bearings
+WO-1074,AP-T03,Corrective,Open,Medium,2026-10-05,,,K. Nair,Gearbox oil temperature alarm: inspect cooling circuit and bearings
+WO-1075,GJ-T05,Corrective,Open,Medium,2026-10-07,,,P. Verma,Anemometer drift: replace and recalibrate sensor
+WO-1076,MP-T03,Corrective,Open,Medium,2026-10-08,,,R. Singh,Yaw drive fault: replace yaw motor brake
+WO-1077,MH-T03,Corrective,Open,Medium,2026-10-13,,,M. Khan,Converter fault: replace IGBT module
+WO-1078,AP-T02,Corrective,Open,Medium,2026-10-13,,,K. Nair,Yaw drive fault: replace yaw motor brake
+WO-1079,GJ-T01,Corrective,Open,Medium,2026-10-13,,,M. Khan,Generator vibration above threshold: balance and inspect
+WO-1080,KA-T03,Corrective,Open,Medium,2026-10-08,,,A. Rao,Generator vibration above threshold: balance and inspect
+WO-1081,TN-T01,Corrective,Open,Medium,2026-10-11,,,A. Rao,Converter fault: replace IGBT module
+WO-1082,KA-T04,Preventive,Open,Low,2026-10-14,,,K. Nair,Scheduled preventive service
+WO-1083,MP-T01,Preventive,Open,Low,2026-11-10,,,P. Verma,Scheduled preventive service
+WO-1084,TN-T06,Preventive,Open,Low,2026-11-14,,,K. Nair,Scheduled preventive service
+WO-1085,RJ-T04,Preventive,Open,Low,2026-11-07,,,M. Khan,Scheduled preventive service
+WO-1086,KA-T05,Preventive,Open,Low,2026-11-11,,,A. Rao,Scheduled preventive service
+WO-1087,TN-T02,Preventive,Open,Low,2026-10-24,,,S. Iyer,Scheduled preventive service
+WO-1088,AP-T04,Inspection,Open,Medium,2026-10-20,,,K. Nair,Annual blade and tower inspection
+WO-1089,TN-T05,Inspection,Open,Medium,2026-10-23,,,K. Nair,Annual blade and tower inspection
+WO-1090,AP-T01,Inspection,Open,Medium,2026-10-08,,,K. Nair,Annual blade and tower inspection
+WO-1091,RJ-T06,Inspection,Open,Medium,2026-10-11,,,R. Singh,Annual blade and tower inspection
+WO-1092,TS-T03,Preventive,Open,Medium,2026-10-04,,,A. Rao,Overdue preventive service
+WO-1093,KA-T05,Preventive,Open,Medium,2026-10-01,,,S. Iyer,Overdue preventive service
+WO-1094,MH-T02,Preventive,Open,Medium,2026-09-28,,,P. Verma,Overdue preventive service

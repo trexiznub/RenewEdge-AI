@@ -1,0 +1,41 @@
+turbine_id,site,state,latitude,longitude,manufacturer,model,capacity_mw,commissioned_date
+KA-T01,Karnataka Wind Farm,Karnataka,14.1846,76.4568,Vestas,V150-4.2,4.2,2020-04-15
+KA-T02,Karnataka Wind Farm,Karnataka,14.2552,76.3773,Vestas,V150-4.2,4.2,2016-09-15
+KA-T03,Karnataka Wind Farm,Karnataka,14.219,76.367,Vestas,V150-4.2,4.2,2022-02-15
+KA-T04,Karnataka Wind Farm,Karnataka,14.2254,76.3541,Vestas,V150-4.2,4.2,2022-03-15
+KA-T05,Karnataka Wind Farm,Karnataka,14.2298,76.426,Vestas,V150-4.2,4.2,2020-12-15
+KA-T06,Karnataka Wind Farm,Karnataka,14.2028,76.4402,Vestas,V150-4.2,4.2,2019-04-15
+TN-T01,Tamil Nadu Coastal Wind Farm,Tamil Nadu,8.9248,77.5074,GE Vernova,2.7-120,2.7,2017-10-15
+TN-T02,Tamil Nadu Coastal Wind Farm,Tamil Nadu,8.931,77.5955,GE Vernova,2.7-120,2.7,2022-02-15
+TN-T03,Tamil Nadu Coastal Wind Farm,Tamil Nadu,8.9031,77.5848,GE Vernova,2.7-120,2.7,2019-06-15
+TN-T04,Tamil Nadu Coastal Wind Farm,Tamil Nadu,8.9821,77.5509,GE Vernova,2.7-120,2.7,2022-01-15
+TN-T05,Tamil Nadu Coastal Wind Farm,Tamil Nadu,8.9039,77.5258,GE Vernova,2.7-120,2.7,2020-10-15
+TN-T06,Tamil Nadu Coastal Wind Farm,Tamil Nadu,8.9899,77.5488,GE Vernova,2.7-120,2.7,2017-08-15
+GJ-T01,Gujarat Kutch Wind Farm,Gujarat,23.2546,69.6514,Suzlon,S120-2.1,2.1,2020-09-15
+GJ-T02,Gujarat Kutch Wind Farm,Gujarat,23.2353,69.7219,Suzlon,S120-2.1,2.1,2022-04-15
+GJ-T03,Gujarat Kutch Wind Farm,Gujarat,23.3077,69.6387,Suzlon,S120-2.1,2.1,2019-04-15
+GJ-T04,Gujarat Kutch Wind Farm,Gujarat,23.2927,69.6593,Suzlon,S120-2.1,2.1,2018-12-15
+GJ-T05,Gujarat Kutch Wind Farm,Gujarat,23.2468,69.7196,Suzlon,S120-2.1,2.1,2019-07-15
+RJ-T01,Rajasthan Wind Cluster,Rajasthan,26.9786,70.9351,Siemens Gamesa,SG 3.4-132,3.4,2021-03-15
+RJ-T02,Rajasthan Wind Cluster,Rajasthan,26.9194,70.8444,Siemens Gamesa,SG 3.4-132,3.4,2020-10-15
+RJ-T03,Rajasthan Wind Cluster,Rajasthan,26.8998,70.852,Siemens Gamesa,SG 3.4-132,3.4,2022-08-15
+RJ-T04,Rajasthan Wind Cluster,Rajasthan,26.872,70.9493,Siemens Gamesa,SG 3.4-132,3.4,2016-12-15
+RJ-T05,Rajasthan Wind Cluster,Rajasthan,26.8773,70.9445,Siemens Gamesa,SG 3.4-132,3.4,2017-02-15
+RJ-T06,Rajasthan Wind Cluster,Rajasthan,26.9163,70.9563,Siemens Gamesa,SG 3.4-132,3.4,2018-10-15
+MH-T01,Maharashtra Satara Wind Farm,Maharashtra,17.7031,74.008,Vestas,V150-4.2,4.2,2022-06-15
+MH-T02,Maharashtra Satara Wind Farm,Maharashtra,17.7223,74.0331,Vestas,V150-4.2,4.2,2019-06-15
+MH-T03,Maharashtra Satara Wind Farm,Maharashtra,17.6952,74.0365,Vestas,V150-4.2,4.2,2019-09-15
+MH-T04,Maharashtra Satara Wind Farm,Maharashtra,17.6243,73.9382,Vestas,V150-4.2,4.2,2021-11-15
+AP-T01,Andhra Pradesh Anantapur Wind Farm,Andhra Pradesh,14.7305,77.6597,Suzlon,S120-2.1,2.1,2021-02-15
+AP-T02,Andhra Pradesh Anantapur Wind Farm,Andhra Pradesh,14.6721,77.5518,Suzlon,S120-2.1,2.1,2021-12-15
+AP-T03,Andhra Pradesh Anantapur Wind Farm,Andhra Pradesh,14.7247,77.5932,Suzlon,S120-2.1,2.1,2021-05-15
+AP-T04,Andhra Pradesh Anantapur Wind Farm,Andhra Pradesh,14.7284,77.5455,Suzlon,S120-2.1,2.1,2022-01-15
+AP-T05,Andhra Pradesh Anantapur Wind Farm,Andhra Pradesh,14.6552,77.585,Suzlon,S120-2.1,2.1,2017-04-15
+MP-T01,Madhya Pradesh Dewas Wind Farm,Madhya Pradesh,22.9637,76.0579,Siemens Gamesa,SG 3.4-132,3.4,2022-03-15
+MP-T02,Madhya Pradesh Dewas Wind Farm,Madhya Pradesh,22.9204,75.9995,Siemens Gamesa,SG 3.4-132,3.4,2022-07-15
+MP-T03,Madhya Pradesh Dewas Wind Farm,Madhya Pradesh,22.9744,76.0189,Siemens Gamesa,SG 3.4-132,3.4,2020-03-15
+MP-T04,Madhya Pradesh Dewas Wind Farm,Madhya Pradesh,22.9279,76.0665,Siemens Gamesa,SG 3.4-132,3.4,2019-05-15
+TS-T01,Telangana Nagarkurnool Wind Farm,Telangana,16.5,78.3679,GE Vernova,2.7-120,2.7,2019-05-15
+TS-T02,Telangana Nagarkurnool Wind Farm,Telangana,16.5013,78.279,GE Vernova,2.7-120,2.7,2019-06-15
+TS-T03,Telangana Nagarkurnool Wind Farm,Telangana,16.5385,78.2959,GE Vernova,2.7-120,2.7,2019-12-15
+TS-T04,Telangana Nagarkurnool Wind Farm,Telangana,16.45,78.3614,GE Vernova,2.7-120,2.7,2017-07-15
