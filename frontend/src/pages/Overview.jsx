@@ -13,9 +13,14 @@ export default function Overview() {
   const sites = useApi('/fleet/sites')
   const turbines = useApi('/fleet/turbines')
   const insights = useApi('/ai/insights')
+  const datasets = useApi('/datasets')
+  const uploaded = datasets.data?.datasets.filter((x) => x.source === 'uploaded').length || 0
+  const basis = !datasets.data ? '' : uploaded === 0 ? ' · showing the bundled sample data. Upload your own files in the Data Center.'
+    : uploaded === datasets.data.datasets.filter((x) => x.source !== 'missing').length ? ' · all KPIs are calculated from your uploaded files.'
+      : ' · KPIs combine your uploaded files with sample data for the rest.'
   return (
     <>
-      <PageHeader title="Fleet Overview" subtitle={ov.data ? `Latest data: ${fmtDate(ov.data.as_of)} · all KPIs are calculated from your uploaded files.` : 'Loading fleet…'} />
+      <PageHeader title="Fleet Overview" subtitle={ov.data ? `Latest data: ${fmtDate(ov.data.as_of)}${basis}` : 'Loading fleet…'} />
       <Async state={ov} skeleton={<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-32" />)}</div>}>
         {(d) => <KpiGrid kpis={d.kpis} />}
       </Async>

@@ -22,10 +22,10 @@ export default function SettingsPanel() {
   async function reset() {
     try { await api.del('/settings'); bump(); toast('Assumptions reset to defaults.', 'info') } catch (err) { toast(err.message, 'error') }
   }
-  const field = (key, label, hint, step) => (
+  const field = (key, label, hint) => (
     <label className="block">
       <span className="label">{label}</span>
-      <input className="input mt-1.5 num" type="number" min="0.001" step={step} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} required />
+      <input className="input mt-1.5 num" type="number" min="0.001" max="999" step="any" value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} required />
       <span className="mt-1 block text-[11px] text-faint">{hint}</span>
     </label>
   )
@@ -33,8 +33,8 @@ export default function SettingsPanel() {
     <Card className="p-6">
       <CardHeader title="Business assumptions" subtitle="Used for revenue, downtime cost and carbon calculations" />
       <form onSubmit={save} className="grid gap-4 sm:grid-cols-2">
-        {field('tariff_inr_per_kwh', 'Realised tariff (₹ per kWh)', 'Applied to all generation to estimate revenue.', '0.01')}
-        {field('emission_factor_t_per_mwh', 'Grid emission factor (tCO₂ per MWh)', 'Use the CEA factor that applies to your reporting year.', '0.001')}
+        {field('tariff_inr_per_kwh', 'Realised tariff (₹ per kWh)', 'Applied to all generation to estimate revenue.')}
+        {field('emission_factor_t_per_mwh', 'Grid emission factor (tCO₂ per MWh)', 'Use the CEA factor that applies to your reporting year.')}
         <div className="flex gap-3 sm:col-span-2"><button className="btn btn-primary" type="submit">Save assumptions</button><button type="button" className="btn btn-ghost" onClick={reset}>Reset to defaults</button></div>
       </form>
     </Card>

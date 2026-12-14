@@ -22,14 +22,16 @@ SUGGESTIONS = [
     "Predict downtime next week", "How can we improve availability?", "What are our ESG risks?",
 ]
 
+# Order matters on ties: the first intent with the highest score wins (so "ESG risks" goes to ESG, not turbine risk).
 INTENTS = {
     "worst": ["worst", "underperform", "weakest", "poorest", "lowest", "performing"],
     "revenue": ["revenue", "income", "earn", "money", "tariff", "sales"],
     "maintenance": ["maintenance", "require", "service", "repair", "attention", "inspect", "turbines need"],
     "weather": ["weather", "wind speed", "wind forecast", "storm", "gust", "wind condition"],
+    "esg": ["esg", "carbon", "emission", "sustainab", "safety", "trir", "water", "scope"],
+    "risk": ["risk", "fail", "breakdown", "break down", "health", "likely to"],
     "forecast": ["predict", "forecast", "next week", "downtime", "expect"],
     "improve": ["improve", "increase", "boost", "optimi", "availability"],
-    "esg": ["esg", "carbon", "emission", "sustainab", "safety", "trir", "water", "scope"],
     "generation": ["generation", "generate", "energy", "output", "production", "capacity factor"],
 }
 
@@ -95,6 +97,22 @@ def _maintenance():
     table = {"columns": ["Turbine", "Site", "Risk", "Main reason"],
              "rows": [[r["turbine_id"], r["site"], f"{r['risk']:.0f} ({r['band']})", (r["reasons"] or ["-"])[0]] for _, r in need.iterrows()]}
     return _reply("Maintenance priorities", "\n\n".join(lines), table, ["Predict downtime next week", "How can we improve availability?"])
+
+
+def _risk():
+    risky = predictor.risk_scores()
+    if risky.empty:
+        return _reply("Failure risk", "No turbines with generation data were found, so there is nothing to rank yet.")
+    top = risky.head(8)
+    high, med = int((risky["band"] == "High").sum()), int((risky["band"] == "Medium").sum())
+    first = top.iloc[0]
+    lines = [f"**{high} high-risk** and **{med} medium-risk** turbines out of {len(risky)}.",
+             f"Highest risk: **{first['turbine_id']}** at {first['site']} (risk **{first['risk']:.0f}**"
+             + (f", {first['reasons'][0]}" if first["reasons"] else "") + f"). Recommended: {first['action']}"]
+    table = {"columns": ["Turbine", "Site", "Risk", "Health", "Main reason"],
+             "rows": [[r["turbine_id"], r["site"], f"{r['risk']:.0f} ({r['band']})", f"{r['health']:.0f}", (r["reasons"] or ["-"])[0]]
+                      for _, r in top.iterrows()]}
+    return _reply("Failure risk ranking", "\n\n".join(lines), table, ["Which turbines require maintenance?", "Predict downtime next week"])
 
 
 def _forecast():
@@ -166,7 +184,7 @@ def _fallback():
     return _reply("Fleet snapshot", txt, None, SUGGESTIONS[:4])
 
 
-HANDLERS = {"worst": _worst, "revenue": _revenue, "maintenance": _maintenance, "forecast": _forecast, "improve": _improve,
+HANDLERS = {"risk": _risk, "worst": _worst, "revenue": _revenue, "maintenance": _maintenance, "forecast": _forecast, "improve": _improve,
             "esg": _esg, "weather": _weather, "generation": _generation}
 
 

@@ -15,12 +15,22 @@ function buildUrl(path, params) {
   return url.toString()
 }
 
+// Admin token for endpoints that change data (uploads, reverts, settings). Kept in this browser only.
+const TOKEN_KEY = 'renewedge_admin_token'
+export const adminToken = {
+  get: () => { try { return localStorage.getItem(TOKEN_KEY) || '' } catch { return '' } },
+  set: (value) => { try { value ? localStorage.setItem(TOKEN_KEY, value) : localStorage.removeItem(TOKEN_KEY) } catch { /* storage blocked */ } },
+}
+
 async function request(path, { method = 'GET', params, body, form, signal } = {}) {
   let res
+  const headers = {}
+  if (body) headers['Content-Type'] = 'application/json'
+  const token = method !== 'GET' && adminToken.get()
+  if (token) headers['X-Admin-Token'] = token
   try {
     res = await fetch(buildUrl(path, params), {
-      method, signal, body: form || (body ? JSON.stringify(body) : undefined),
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      method, signal, body: form || (body ? JSON.stringify(body) : undefined), headers,
     })
   } catch (e) {
     if (e.name === 'AbortError') throw e

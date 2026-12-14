@@ -1,13 +1,14 @@
 """Data Center endpoints: upload client files, inspect what's loaded, download templates, revert to sample data."""
 from typing import Optional
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
 
 from models.requests import SettingsUpdate
 from models.schemas import SPECS
 from services import data_store as store
 from services import settings
+from services.auth import require_admin
 from services.serialize import json_response
 from services.validation import DatasetError
 
@@ -21,7 +22,7 @@ def list_datasets():
     return json_response(store.status())
 
 
-@router.post("/upload")
+@router.post("/upload", dependencies=[Depends(require_admin)])
 async def upload(files: list[UploadFile] = File(...), dataset: Optional[str] = Form(None)):
     """Upload one or more CSV/Excel files. Each file's dataset type is auto-detected from its columns,
     unless `dataset` forces it. Returns a per-file result so one bad file doesn't block the others."""
@@ -40,14 +41,14 @@ async def upload(files: list[UploadFile] = File(...), dataset: Optional[str] = F
     return json_response({"results": results, "status": store.status()})
 
 
-@router.delete("")
+@router.delete("", dependencies=[Depends(require_admin)])
 def revert_all():
     """Discard every upload and return to the bundled sample data."""
     store.reset()
     return json_response(store.status())
 
 
-@router.delete("/{name}")
+@router.delete("/{name}", dependencies=[Depends(require_admin)])
 def revert_one(name: str):
     if name not in SPECS:
         raise HTTPException(404, f"Unknown dataset '{name}'.")
@@ -68,7 +69,7 @@ def read_settings():
     return json_response(settings.get_settings())
 
 
-@settings_router.put("")
+@settings_router.put("", dependencies=[Depends(require_admin)])
 def write_settings(body: SettingsUpdate):
     try:
         return json_response(settings.update_settings(body.model_dump(exclude_none=True)))
@@ -76,6 +77,6 @@ def write_settings(body: SettingsUpdate):
         raise HTTPException(422, str(exc)) from exc
 
 
-@settings_router.delete("")
+@settings_router.delete("", dependencies=[Depends(require_admin)])
 def reset_settings():
     return json_response(settings.reset_settings())

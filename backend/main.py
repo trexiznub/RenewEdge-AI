@@ -6,6 +6,7 @@ Interactive API docs:     http://localhost:8000/docs
 If the frontend has been built (frontend/dist exists) this process also serves it, so a single
 `uvicorn` command is enough for a production-style deployment.
 """
+import logging
 import os
 
 from fastapi import FastAPI, HTTPException, Request
@@ -14,10 +15,14 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from api import ai, dashboard, datasets, reports
-from services import settings
+from services import auth, settings
 from services.data_store import DatasetMissing
 from services.serialize import json_response
 from services.validation import DatasetError
+
+log = logging.getLogger("renewedge")
+if not auth.token_required():
+    log.warning("RENEWEDGE_ADMIN_TOKEN is not set: uploads and settings changes are only accepted from localhost.")
 
 app = FastAPI(
     title="RenewEdge AI API", version="1.0.0",
@@ -41,8 +46,10 @@ async def dataset_missing(_: Request, exc: DatasetMissing):
 
 
 @app.exception_handler(Exception)
-async def unexpected(_: Request, exc: Exception):
-    return json_response({"detail": {"message": f"Unexpected error: {exc}"}}, 500)
+async def unexpected(request: Request, exc: Exception):
+    # Log the details on the server; don't show internals (paths, data values) to the browser.
+    log.exception("Unhandled error on %s %s", request.method, request.url.path)
+    return json_response({"detail": {"message": "Something went wrong on the server. Check the server log for details."}}, 500)
 
 
 for router in (datasets.router, datasets.settings_router, dashboard.router, ai.router, reports.router):
@@ -51,7 +58,7 @@ for router in (datasets.router, datasets.settings_router, dashboard.router, ai.r
 
 @app.get("/api/health", tags=["system"])
 def health():
-    return {"status": "ok", "llm_enabled": bool(os.getenv("OPENAI_API_KEY"))}
+    return {"status": "ok", "llm_enabled": bool(os.getenv("OPENAI_API_KEY")), "admin_token_required": auth.token_required()}
 
 
 # ---- serve the built frontend, if present (single-process deployment) ----
