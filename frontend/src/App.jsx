@@ -18,7 +18,8 @@ const DataCenter = lazy(() => import('./pages/DataCenter.jsx'))
 
 function ScrollTop() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  // Braces matter: newer browsers return a Promise from scroll methods, and React treats any returned value as a cleanup function.
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   return null
 }
 

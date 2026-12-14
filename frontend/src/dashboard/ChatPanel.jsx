@@ -45,8 +45,8 @@ export default function ChatPanel() {
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const end = useRef(null)
-  const scroll = () => end.current?.scrollIntoView({ block: 'end' })
-  useEffect(scroll, [msgs, busy])
+  const scroll = () => { end.current?.scrollIntoView({ block: 'end' }) } // no return value: newer browsers return a Promise here
+  useEffect(() => { scroll() }, [msgs, busy])
 
   async function ask(q) {
     const question = (q ?? input).trim()

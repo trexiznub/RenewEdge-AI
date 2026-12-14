@@ -7,6 +7,7 @@ import { Async, Card, CardHeader, PageHeader, Skeleton } from '../components/ui'
 import UploadPanel from '../dashboard/UploadPanel'
 import DatasetCards from '../dashboard/DatasetCards'
 import SettingsPanel from '../dashboard/SettingsPanel'
+import AdminTokenPanel from '../dashboard/AdminTokenPanel'
 
 export default function DataCenter() {
   const status = useApi('/datasets')
@@ -25,6 +26,7 @@ export default function DataCenter() {
       <PageHeader title="Data Center" subtitle="Upload your own files and every dashboard, forecast, report and Copilot answer recalculates from them."
         actions={anyUploaded && <button className="btn btn-ghost" onClick={revertAll}><RotateCcw className="h-4 w-4" /> Revert all to sample data</button>} />
       <div className="grid gap-6">
+        <AdminTokenPanel />
         <UploadPanel onStatus={noop} />
         <Async state={status} skeleton={<Skeleton className="h-64" />}>
           {(d) => (

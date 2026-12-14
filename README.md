@@ -28,7 +28,7 @@ renewedge/
 
 ## Quick start
 
-**Requirements:** Python 3.10+ and Node 18+.
+**Requirements:** Python 3.10+ and Node 20+.
 
 ```bash
 # 1) backend  (http://localhost:8000, API docs at /docs)
@@ -46,6 +46,19 @@ npm run dev
 Open <http://localhost:5173>. The landing page is at `/`; the working platform is at `/app`.
 
 **Single-process / production-style:** `cd frontend && npm run build`, then run `uvicorn main:app --port 8000` from `backend/`. The API now also serves the built app at <http://localhost:8000>.
+
+## Protecting uploads and settings
+
+Endpoints that change data (upload, revert, settings) are protected:
+
+* **Locally**, with no extra setup, they only accept requests from the same machine (`localhost`), so the dev setup above just works.
+* **On a server**, set an admin token before starting the backend. Anyone can then view the dashboards, but only people with the token can change data. They enter it once in the Data Center (it's kept in their browser).
+
+```bash
+export RENEWEDGE_ADMIN_TOKEN="$(openssl rand -hex 24)"
+```
+
+Always set the token when the app sits behind a reverse proxy (nginx, a load balancer, etc.): the proxy makes every visitor look like `localhost`. Without the token, a public server is read-only.
 
 ## Using your own data
 
@@ -98,6 +111,8 @@ export OPENAI_API_KEY=sk-...        # optional
 export OPENAI_MODEL=gpt-4o-mini     # optional
 ```
 
+The Copilot endpoint is open to anyone who can view the app, so with a key set each question costs you an LLM call; keep the server private if that matters.
+
 The model receives a compact JSON snapshot of your fleet and is instructed to answer only from it. If the call fails, the built-in engine answers instead. Your data leaves your infrastructure only when this key is set.
 
 ## API
@@ -110,6 +125,7 @@ POST   /api/datasets/upload              multipart `files` (+ optional `dataset`
 DELETE /api/datasets[/{name}]            revert to sample data
 GET    /api/datasets/{name}/template     CSV template
 GET/PUT/DELETE /api/settings             tariff, emission factor
+# POST/PUT/DELETE need the X-Admin-Token header when RENEWEDGE_ADMIN_TOKEN is set
 GET    /api/fleet/overview | sites | turbines
 GET    /api/operations?days=30
 GET    /api/maintenance   /api/financial   /api/esg   /api/weather?site=
@@ -117,6 +133,16 @@ GET    /api/ai/insights                  risk ranking + downtime forecast
 POST   /api/ai/copilot                   {"question": "..."}
 GET    /api/reports/{kind}.csv           turbine-health | maintenance-plan | risk-forecast | financial-monthly | kpi-summary
 ```
+
+## Tests
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest -q tests
+```
+
+GitHub Actions runs these tests, `npm audit` and the frontend build on every pull request.
 
 ## Regenerating the sample data
 
@@ -126,6 +152,6 @@ cd data && python generate_sample_data.py --end 2026-10-07 --days 90
 
 ## Known limitations
 
-* **Single workspace.** Uploads are stored in `data/uploads/` and shared by everyone using that server. There is no login or multi-tenancy yet; put it behind your own auth/VPN, or run one instance per client.
+* **Single workspace.** Uploads are stored in `data/uploads/` and shared by everyone using that server. The admin token protects changes, but there are no user accounts or multi-tenancy, and anyone who can reach the server can view the dashboards. Put it behind your own auth/VPN if the data is confidential, or run one instance per client.
 * **Wind only.** The data model is turbines. Solar and battery assets are on the roadmap.
 * Uploaded files are cached in memory per process; for very large fleets (millions of rows) move storage to a database (the `services/data_store.py` interface is the seam for this).

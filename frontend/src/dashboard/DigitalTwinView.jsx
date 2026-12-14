@@ -29,10 +29,16 @@ export default function DigitalTwinView({ turbines, selected, onSelect }) {
   const n = Math.max(turbines.length, 1)
   const cols = Math.min(n, Math.ceil(Math.sqrt(n * 1.8)))
   const rows = Math.ceil(n / cols)
-  const cellW = 640 / cols, rowH = 250 / rows
-  const s = Math.min(1, cellW / 110, rowH / 125)
   const busY = 378
-  const pos = turbines.map((t, i) => ({ t, x: 40 + (i % cols + 0.5) * cellW, y: 70 + (Math.floor(i / cols) + 1) * rowH - 12 }))
+  // Each turbine needs ~112 units above its base (tower + blade) and ~22 below (label). Rows share the
+  // space above the bus, and odd rows are shifted half a cell so cables don't run through the row below.
+  const stagger = rows > 1 ? 0.5 : 0
+  const cellW = 640 / (cols + stagger), rowH = (busY - 40) / rows
+  const s = Math.min(1, cellW / 110, rowH / 140)
+  const pos = turbines.map((t, i) => {
+    const row = Math.floor(i / cols)
+    return { t, x: 40 + (i % cols + 0.5 + (row % 2) * stagger) * cellW, y: 20 + (row + 1) * rowH - 24 * s }
+  })
   return (
     <svg viewBox="0 0 820 440" className="w-full text-ink" role="group" aria-label="Digital twin of the selected wind farm">
       <rect x="0" y="0" width="820" height="440" rx="18" fill="currentColor" opacity=".02" />
