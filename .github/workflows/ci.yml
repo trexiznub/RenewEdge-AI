@@ -20,6 +20,8 @@ jobs:
           cache-dependency-path: backend/requirements*.txt
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q tests
+      - name: Static demo export still works
+        run: python scripts/export_static.py /tmp/demo-api
 
   frontend:
     runs-on: ubuntu-latest

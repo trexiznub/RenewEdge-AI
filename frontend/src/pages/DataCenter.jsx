@@ -1,5 +1,5 @@
 import { AlertTriangle, CheckCircle2, RotateCcw } from 'lucide-react'
-import { api } from '../api/client'
+import { api, DEMO } from '../api/client'
 import { useApi } from '../api/hooks'
 import { useData } from '../api/DataContext'
 import { useToast } from '../components/Toast'
@@ -26,6 +26,12 @@ export default function DataCenter() {
       <PageHeader title="Data Center" subtitle="Upload your own files and every dashboard, forecast, report and Copilot answer recalculates from them."
         actions={anyUploaded && <button className="btn btn-ghost" onClick={revertAll}><RotateCcw className="h-4 w-4" /> Revert all to sample data</button>} />
       <div className="grid gap-6">
+        {DEMO && (
+          <Card className="border-warn/40 p-5">
+            <CardHeader title="Read-only demo" subtitle="Uploads and settings are turned off here" />
+            <p className="text-[13px] text-muted">This copy runs on GitHub Pages with the bundled sample fleet, so nothing can be uploaded or saved. You can still download the templates and reports. To use your own data, run RenewEdge with its backend (see the README).</p>
+          </Card>
+        )}
         <AdminTokenPanel />
         <UploadPanel onStatus={noop} />
         <Async state={status} skeleton={<Skeleton className="h-64" />}>

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Activity, Boxes, CloudSun, Database, FileDown, IndianRupee, LayoutDashboard, Leaf, Menu, Moon, Sparkles, Sun, Wrench, X, Zap } from 'lucide-react'
 import { useTheme } from './ThemeContext'
 import { useApi } from '../api/hooks'
+import { DEMO } from '../api/client'
 import { Badge, Skeleton } from './ui'
 
 const NAV = [
@@ -65,7 +66,9 @@ export default function AppShell() {
       <div className="min-w-0">
         <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line/10 bg-navy/80 px-4 py-3 backdrop-blur-xl sm:px-8">
           <button className="rounded-lg border border-line/10 p-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu className="h-5 w-5" /></button>
-          <div className="hidden items-center gap-2 font-mono text-xs text-emerald lg:flex"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald" />Live analytics</div>
+          {DEMO
+            ? <div className="hidden items-center gap-2 font-mono text-xs text-warn lg:flex"><span className="h-1.5 w-1.5 rounded-full bg-warn" />Read-only demo · sample fleet</div>
+            : <div className="hidden items-center gap-2 font-mono text-xs text-emerald lg:flex"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald" />Live analytics</div>}
           <div className="flex items-center gap-3">
             <DataBadge />
             <button onClick={toggle} className="grid h-9 w-9 place-items-center rounded-lg border border-line/10 text-muted hover:text-ink" aria-label="Toggle theme">

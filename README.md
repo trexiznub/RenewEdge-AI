@@ -60,6 +60,19 @@ export RENEWEDGE_ADMIN_TOKEN="$(openssl rand -hex 24)"
 
 Always set the token when the app sits behind a reverse proxy (nginx, a load balancer, etc.): the proxy makes every visitor look like `localhost`. Without the token, a public server is read-only.
 
+## Live demo (GitHub Pages)
+
+Every push to `main` publishes a read-only demo at **https://trexiznub.github.io/RenewEdge-AI/** (workflow: `.github/workflows/pages.yml`).
+
+GitHub Pages only serves static files, so it can't run the FastAPI backend. Instead, the workflow runs `backend/scripts/export_static.py` to save every API response for the bundled sample data as JSON, then builds the frontend with `VITE_DEMO=1` so it reads those files. In the demo all pages, charts, report downloads and the Copilot's built-in answers work; uploads and settings changes are turned off.
+
+To try the demo build locally:
+
+```bash
+python backend/scripts/export_static.py frontend/public/demo-api
+cd frontend && VITE_DEMO=1 npx vite build --base=/RenewEdge-AI/ && cp dist/index.html dist/404.html
+```
+
 ## Using your own data
 
 Open **Data Center** (`/app/data`) and drop your files in. You can upload several at once: each file's type is detected from its column headers, cleaned, and becomes the active dataset. Every page refreshes immediately. "Replace", "Template" and "Use sample" buttons on each dataset card let you manage files one by one.
